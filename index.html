@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone 🎮</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101020;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #191932;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00f5ff;
+}
+
+header h1 {
+    color: #00f5ff;
+    font-size: 35px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #251050, #101020);
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #ff00c8;
+}
+
+.hero p {
+    margin: 15px;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    background: #00f5ff;
+    color: #101020;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff00c8;
+}
+
+.games {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.games h2 {
+    margin-bottom: 25px;
+    color: #00f5ff;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #20203b;
+    padding: 25px;
+    width: 250px;
+    border-radius: 15px;
+    border: 1px solid #44446b;
+}
+
+.card .emoji {
+    font-size: 55px;
+}
+
+.card h3 {
+    margin: 15px;
+}
+
+.card p {
+    margin-bottom: 20px;
+}
+
+#game-area {
+    margin: 25px auto;
+    padding: 25px;
+    max-width: 450px;
+    background: #20203b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#result {
+    margin-top: 20px;
+    color: #00f5ff;
+    font-size: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    background: #191932;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 GameZone</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#game-area">Play Now</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>ENTER THE GAMING WORLD!</h2>
+    <p>Play games, have fun, and challenge yourself.</p>
+    <button onclick="scrollToGames()">Explore Games</button>
+</section>
+
+<section class="games" id="games">
+    <h2>🔥 Popular Games</h2>
+
+    <div class="game-container">
+
+        <div class="card">
+            <div class="emoji">✊</div>
+            <h3>Rock Paper Scissors</h3>
+            <p>Challenge the computer!</p>
+            <button onclick="openGame()">Play Game</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐍</div>
+            <h3>Snake Game</h3>
+            <p>Eat food and grow longer.</p>
+            <button onclick="alert('Snake game coming soon!')">
+                Coming Soon
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚗</div>
+            <h3>Racing Game</h3>
+            <p>Get ready to race!</p>
+            <button onclick="alert('Racing game coming soon!')">
+                Coming Soon
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="game-area">
+    <h2>✊ Rock Paper Scissors</h2>
+    <p>Choose your move!</p>
+
+    <br>
+
+    <button onclick="play('Rock')">✊ Rock</button>
+    <button onclick="play('Paper')">✋ Paper</button>
+    <button onclick="play('Scissors')">✌️ Scissors</button>
+
+    <p id="result">Your result will appear here.</p>
+</section>
+
+<footer>
+    <p>© 2026 GameZone | Made with ❤️ for gamers</p>
+</footer>
+
+<script>
+function scrollToGames() {
+    document.getElementById("games").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openGame() {
+    document.getElementById("game-area").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function play(player) {
+    const choices = ["Rock", "Paper", "Scissors"];
+
+    const computer =
+        choices[Math.floor(Math.random() * choices.length)];
+
+    let message = "";
+
+    if (player === computer) {
+        message = "🤝 It's a Draw!";
+    } else if (
+        (player === "Rock" && computer === "Scissors") ||
+        (player === "Paper" && computer === "Rock") ||
+        (player === "Scissors" && computer === "Paper")
+    ) {
+        message = "🎉 You Win!";
+    } else {
+        message = "😎 Computer Wins!";
+    }
+
+    document.getElementById("result").innerHTML =
+        "You: " + player +
+        "<br>Computer: " + computer +
+        "<br><br>" + message;
+}
+</script>
+
+</body>
+</html>
+```
+
